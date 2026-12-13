@@ -22,25 +22,33 @@ body {
 
 .box {
     display: flex;
-    width: 250px;
-    height: 190px;
+    width: 300px;
+    height: 200px;
     background-color: var(--clr-box-bg);
     border-radius: 20px;
     position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.box::before,
+.box::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    background-image: conic-gradient(from var(--ang-start), var(--clr-1), var(--clr-2), var(--clr-3), var(--clr-4), var(--clr-5));
+    animation: rotate 3s infinite linear;
 }
 
 .box::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 0;
-    width: 255px;
-    height: 195px;
-    border-radius: inherit;
-    /* filter: blur(6px); */
+    inset: -20px;
+    filter: blur(15px);
+    z-index: -2;
+}
+
+.box::after {
+    inset: -5px;
     z-index: -1;
-    background-image: conic-gradient(from var(--ang-start), var(--clr-1), var(--clr-2), var(--clr-3), var(--clr-4), var(--clr-5));
-    animation: rotate 3s infinite linear;
 }
 
 @keyframes rotate {
