@@ -1,0 +1,57 @@
+:root {
+    --clr-bg-1: #af5c5c;
+    --clr-bg-2: #181717;
+    --clr-1: #07f107;
+    --clr-2: #0000ff;
+    --clr-3: #f702f7;
+    --clr-4: #f7e302;
+    --clr-5: #f702f3;
+    --clr-box-bg: #9d1321;
+    --ang-start: 0deg;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: linear-gradient(20deg, var(--clr-bg-1), var(--clr-bg-2));
+}
+
+.box {
+    display: flex;
+    width: 250px;
+    height: 190px;
+    background-color: var(--clr-box-bg);
+    border-radius: 20px;
+    position: relative;
+}
+
+.box::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 255px;
+    height: 195px;
+    border-radius: inherit;
+    /* filter: blur(6px); */
+    z-index: -1;
+    background-image: conic-gradient(from var(--ang-start), var(--clr-1), var(--clr-2), var(--clr-3), var(--clr-4), var(--clr-5));
+    animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+    to {
+        --ang-start: 360deg;
+    }
+}
+
+@property --ang-start {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+
+}
